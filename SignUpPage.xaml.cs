@@ -73,14 +73,29 @@ namespace farkhutdinov_autoservice
                 TBEnd.Text = "";
             else
             {
-                string[] start = s.Split(new char[] { ':' });
-                int startHour = Convert.ToInt32(start[0].ToString()) * 60;
-                int startMin = Convert.ToInt32(start[1].ToString());
-                int sum = startHour + startMin + _currentService.Duration;
-                int EndHour = sum / 60;
-                int EndMin = sum % 60;
-                s = EndHour.ToString() + ":" + EndMin.ToString();
-                TBEnd.Text = s;
+                try
+                {
+                    string[] start = s.Split(new char[] { ':' });
+                    int startHour = Convert.ToInt32(start[0].ToString()) * 60;
+                    int startMin = Convert.ToInt32(start[1].ToString());
+                    int sum = startHour + startMin + _currentService.Duration;
+                    int EndHour = (sum / 60) % 24;
+                    int EndMin = sum % 60;
+                    s = EndHour.ToString("D2") + ":" + EndMin.ToString("D2");
+                    TBEnd.Text = s;
+                }
+                catch
+                {
+                    TBEnd.Text = "";
+                } 
+            }
+        }
+
+        private void TBStart_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            if(!char.IsDigit(e.Text, 0)&&e.Text!=":")
+            {
+                e.Handled = true;
             }
         }
     }
