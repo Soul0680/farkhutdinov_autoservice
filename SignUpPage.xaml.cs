@@ -49,7 +49,15 @@ namespace farkhutdinov_autoservice
             }
             _currentClientService.ClientID = ComboClient.SelectedIndex + 1;
             _currentClientService.ServiceID = _currentService.ID;
-            _currentClientService.StartTime = Convert.ToDateTime(StartDate.Text + " " + TBStart.Text);
+            try
+            {
+                _currentClientService.StartTime = Convert.ToDateTime(StartDate.Text + " " + TBStart.Text);
+            }
+            catch
+            {
+                MessageBox.Show("Введено некорректное время!");
+                return;   
+            }
             if (_currentClientService.ID == 0)
                 Farkhutdinov_avtoserviceEntities.GetContext().ClientService.Add(_currentClientService);
 
@@ -69,25 +77,34 @@ namespace farkhutdinov_autoservice
         {
             string s = TBStart.Text;
             if (s.Length < 3 || !s.Contains(':'))
-            
+            {
                 TBEnd.Text = "";
+                return;
+            }
             else
             {
                 try
                 {
                     string[] start = s.Split(new char[] { ':' });
-                    int startHour = Convert.ToInt32(start[0].ToString()) * 60;
+                    int startHour = Convert.ToInt32(start[0].ToString());
                     int startMin = Convert.ToInt32(start[1].ToString());
-                    int sum = startHour + startMin + _currentService.Duration;
-                    int EndHour = (sum / 60) % 24;
-                    int EndMin = sum % 60;
-                    s = EndHour.ToString("D2") + ":" + EndMin.ToString("D2");
-                    TBEnd.Text = s;
+                    if (startHour >= 0 && startHour < 24 && startMin >= 0 && startMin < 60)
+                    {
+                        int sum = (startHour * 60) + startMin + _currentService.Duration;
+                        int EndHour = (sum / 60) % 24;
+                        int EndMin = sum % 60;
+                        s = EndHour.ToString("D2") + ":" + EndMin.ToString("D2");
+                        TBEnd.Text = s;
+                    }
+                    else
+                    {
+                        TBEnd.Text = "";
+                    }
                 }
                 catch
                 {
                     TBEnd.Text = "";
-                } 
+                }
             }
         }
 

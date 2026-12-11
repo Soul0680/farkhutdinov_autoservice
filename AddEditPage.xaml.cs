@@ -50,7 +50,7 @@ namespace farkhutdinov_autoservice
             }
 
             var allServices = Farkhutdinov_avtoserviceEntities.GetContext().Service.ToList();
-            allServices = allServices.Where(p => p.Title == _currentServiсe.Title).ToList();
+            allServices = allServices.Where(p => p.Title == _currentServiсe.Title && p.ID != _currentServiсe.ID).ToList();
             if(allServices.Count==0)
             {
                 if (_currentServiсe.ID == 0)
@@ -69,19 +69,6 @@ namespace farkhutdinov_autoservice
             else
             {
                 MessageBox.Show("Уже существует такая услуга");
-            }
-            if (_currentServiсe.ID == 0)
-                Farkhutdinov_avtoserviceEntities.GetContext().Service.Add(_currentServiсe);
-
-            try
-            {
-                Farkhutdinov_avtoserviceEntities.GetContext().SaveChanges();
-                MessageBox.Show("информация сохранена");
-                Manager.MainFrame.GoBack();
-            }
-            catch(Exception ex)
-            {
-                MessageBox.Show(ex.Message.ToString());
             }
         }
     }
